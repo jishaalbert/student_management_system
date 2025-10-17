@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        form {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 20px;
+            border: 1px solid #aaa;
+            border-radius: 10px;
+        }
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 20px;
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit User Details</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ user.name }}" placeholder="Enter name">
+        <input type="email" name="email" value="{{ user.email }}" placeholder="Enter email">
+        <input type="password" name="password" value="{{ user.password }}" placeholder="Enter password">
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
